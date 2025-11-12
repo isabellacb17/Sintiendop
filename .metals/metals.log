@@ -1,0 +1,6 @@
+2025.11.12 09:27:52 INFO  tracing is disabled for protocol LSP, to enable tracing of incoming and outgoing JSON messages create an empty file at c:\Users\Andrea\Desktop\Sintiendop\.metals\lsp.trace.json or C:\Users\Andrea\AppData\Local\scalameta\metals\cache\lsp.trace.json
+2025.11.12 09:27:56 INFO  logging to files C:\Users\Andrea\Desktop\Sintiendop\.metals\metals.log
+2025.11.12 09:27:56 INFO  Started: Metals version 1.6.3 in folders 'C:\Users\Andrea\Desktop\Sintiendop' for client Visual Studio Code 1.105.1.
+2025.11.12 09:28:01 WARN  Using H2 2.4.240 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2025.11.12 09:28:02 WARN  no build tool detected in workspace 'C:\Users\Andrea\Desktop\Sintiendop'. The most common cause for this problem is that the editor was opened in the wrong working directory, for example if you use sbt then the workspace directory should contain build.sbt. 
+2025.11.12 09:28:03 WARN  Build server is not auto-connectable.

@@ -84,6 +84,11 @@ const PsychologistDashboard = () => {
     setShowProfileMenu(!showProfileMenu);
   };
 
+  // Función para manejar clic en acciones rápidas
+  const handleQuickAction = (path) => {
+    navigate(path);
+  };
+
   useEffect(() => {
     // Simular carga de datos
     const loadData = () => {
@@ -163,14 +168,6 @@ const PsychologistDashboard = () => {
 
   const quickActions = [
     {
-      title: 'Gestión de Pacientes',
-      description: 'Agregar y gestionar niños asignados',
-      icon: '👥',
-      color: '#8B5CF6',
-      path: '/pacientes',
-      badge: '32 niños'
-    },
-    {
       title: 'Crear Reporte',
       description: 'Generar nuevo reporte de evaluación',
       icon: '📊',
@@ -179,36 +176,12 @@ const PsychologistDashboard = () => {
       badge: '4 pendientes'
     },
     {
-      title: 'Historial Clínico',
-      description: 'Acceder a historiales completos',
-      icon: '📁',
-      color: '#45B7D1',
-      path: '/historial',
-      badge: '156 archivos'
-    },
-    {
       title: 'Análisis Avanzado',
       description: 'Estadísticas y tendencias',
       icon: '📈',
       color: '#96CEB4',
-      path: '/analisis',
+      path: '/analisis-avanzado', // ✅ CORREGIDO: era '/analisis'
       badge: 'Nuevo'
-    },
-    {
-      title: 'Sesiones Programadas',
-      description: 'Gestionar agenda y citas',
-      icon: '📅',
-      color: '#FFBE0B',
-      path: '/sesiones',
-      badge: '3 hoy'
-    },
-    {
-      title: 'Configuración',
-      description: 'Ajustes y preferencias',
-      icon: '⚙️',
-      color: '#FF9F1C',
-      path: '/configuracion',
-      badge: ''
     }
   ];
 
@@ -278,17 +251,23 @@ const PsychologistDashboard = () => {
                     <span className="menu-arrow">→</span>
                   </button>
                   
-                  <a href="/configuracion" className="menu-item settings">
+                  <button 
+                    className="menu-item settings"
+                    onClick={() => navigate('/configuracion')}
+                  >
                     <span className="menu-icon">⚙️</span>
                     <span className="menu-text">Configuración</span>
                     <span className="menu-arrow">→</span>
-                  </a>
+                  </button>
                   
-                  <a href="/ayuda" className="menu-item help">
+                  <button 
+                    className="menu-item help"
+                    onClick={() => navigate('/ayuda')}
+                  >
                     <span className="menu-icon">❓</span>
                     <span className="menu-text">Centro de Ayuda</span>
                     <span className="menu-arrow">→</span>
-                  </a>
+                  </button>
                   
                   <div className="menu-divider"></div>
                   
@@ -357,11 +336,17 @@ const PsychologistDashboard = () => {
               </p>
 
               <div className="hero-cta-buttons">
-                <button className="cta-primary">
+                <button 
+                  className="cta-primary"
+                  onClick={() => navigate('/sesiones')}
+                >
                   <span>VER AGENDA DEL DÍA</span>
                   <span className="cta-arrow">→</span>
                 </button>
-                <button className="cta-secondary">
+                <button 
+                  className="cta-secondary"
+                  onClick={() => navigate('/reportes')}
+                >
                   <span>EXPLORAR REPORTES</span>
                 </button>
               </div>
@@ -420,11 +405,11 @@ const PsychologistDashboard = () => {
             
             <div className="actions-grid">
               {quickActions.map((action, index) => (
-                <a 
+                <div 
                   key={index} 
-                  href={action.path} 
                   className="action-card"
                   style={{ '--card-color': action.color }}
+                  onClick={() => handleQuickAction(action.path)} // ✅ USAR navigate EN VEZ DE <a>
                 >
                   <div className="card-glow"></div>
                   <div className="card-header">
@@ -450,7 +435,7 @@ const PsychologistDashboard = () => {
                   </div>
                   
                   <div className="action-arrow">→</div>
-                </a>
+                </div>
               ))}
             </div>
           </section>
@@ -461,7 +446,12 @@ const PsychologistDashboard = () => {
             <section className="recent-children">
               <div className="section-header">
                 <h3>Pacientes Recientes</h3>
-                <a href="/pacientes" className="view-all">Ver todos →</a>
+                <button 
+                  className="view-all"
+                  onClick={() => navigate('/pacientes')}
+                >
+                  Ver todos →
+                </button>
               </div>
               
               <div className="children-list">
@@ -497,7 +487,12 @@ const PsychologistDashboard = () => {
             <section className="upcoming-sessions">
               <div className="section-header">
                 <h3>Próximas Sesiones</h3>
-                <a href="/sesiones" className="view-all">Ver agenda →</a>
+                <button 
+                  className="view-all"
+                  onClick={() => navigate('/sesiones')}
+                >
+                  Ver agenda →
+                </button>
               </div>
               
               <div className="sessions-list">
@@ -521,7 +516,10 @@ const PsychologistDashboard = () => {
               </div>
               
               <div className="quick-schedule">
-                <button className="schedule-btn">
+                <button 
+                  className="schedule-btn"
+                  onClick={() => navigate('/sesiones')}
+                >
                   <span className="plus-icon">+</span>
                   Agendar Nueva Sesión
                 </button>
@@ -564,26 +562,26 @@ const PsychologistDashboard = () => {
             <div className="footer-links">
               <div className="link-group">
                 <h4>Profesional</h4>
-                <a href="/pacientes">Gestión de Pacientes</a>
-                <a href="/reportes">Reportes Clínicos</a>
-                <a href="/analisis">Análisis Avanzado</a>
-                <a href="/recursos">Recursos</a>
+                <button onClick={() => navigate('/pacientes')}>Gestión de Pacientes</button>
+                <button onClick={() => navigate('/reportes')}>Reportes Clínicos</button>
+                <button onClick={() => navigate('/analisis-avanzado')}>Análisis Avanzado</button>
+                <button onClick={() => navigate('/recursos')}>Recursos</button>
               </div>
               
               <div className="link-group">
                 <h4>Plataforma</h4>
-                <a href="/caracteristicas">Características</a>
-                <a href="/precios">Planes</a>
-                <a href="/soporte">Soporte</a>
-                <a href="/actualizaciones">Actualizaciones</a>
+                <button onClick={() => navigate('/caracteristicas')}>Características</button>
+                <button onClick={() => navigate('/precios')}>Planes</button>
+                <button onClick={() => navigate('/soporte')}>Soporte</button>
+                <button onClick={() => navigate('/actualizaciones')}>Actualizaciones</button>
               </div>
               
               <div className="link-group">
                 <h4>Legal</h4>
-                <a href="/privacidad">Privacidad</a>
-                <a href="/terminos">Términos</a>
-                <a href="/confidencialidad">Confidencialidad</a>
-                <a href="/compliance">Compliance</a>
+                <button onClick={() => navigate('/privacidad')}>Privacidad</button>
+                <button onClick={() => navigate('/terminos')}>Términos</button>
+                <button onClick={() => navigate('/confidencialidad')}>Confidencialidad</button>
+                <button onClick={() => navigate('/compliance')}>Compliance</button>
               </div>
             </div>
           </div>

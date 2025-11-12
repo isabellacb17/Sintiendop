@@ -14,6 +14,7 @@ import Memoria from './pages/Memoria/Memoria';
 import Sensorial from './pages/Sensorial/Sensorial';
 import AdminProfile from './pages/AdminProfile/AdminProfile';
 import Reportes from './pages/Reports/reportes'; // ✅ Componente agregado
+import AnalisisAvanzado from './pages/AnalisisAvanzado/AnalisisAvanzado'; 
 
 // Context para manejar el estado de autenticación globalmente
 export const AuthContext = React.createContext();
@@ -128,6 +129,14 @@ function App() {
                 <PublicRoute>
                   <Login />
                 </PublicRoute>
+              } 
+            />
+             <Route 
+              path="/analisis-avanzado" 
+              element={
+                <ProtectedRoute requiredRole="adulto">
+                  <AnalisisAvanzado />
+                </ProtectedRoute>
               } 
             />
             <Route 
