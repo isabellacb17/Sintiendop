@@ -13,6 +13,7 @@ import ArteEmociones from './pages/Drawings/ArteEmociones';
 import Memoria from './pages/Memoria/Memoria';
 import Sensorial from './pages/Sensorial/Sensorial';
 import AdminProfile from './pages/AdminProfile/AdminProfile';
+import Reportes from './pages/Reports/reportes'; // ✅ Componente agregado
 
 // Context para manejar el estado de autenticación globalmente
 export const AuthContext = React.createContext();
@@ -226,6 +227,16 @@ function App() {
               } 
             />
             
+            {/* ✅ RUTA DE REPORTES AGREGADA AQUÍ */}
+            <Route 
+              path="/reportes" 
+              element={
+                <ProtectedRoute requiredRole="adulto">
+                  <Reportes />
+                </ProtectedRoute>
+              } 
+            />
+            
             {/* Rutas adicionales para adultos */}
             <Route 
               path="/pacientes" 
@@ -239,17 +250,7 @@ function App() {
               } 
             />
             
-            <Route 
-              path="/reportes" 
-              element={
-                <ProtectedRoute requiredRole="adulto">
-                  <div className="page-container">
-                    <h1>Reportes y Análisis</h1>
-                    <p>Página en desarrollo...</p>
-                  </div>
-                </ProtectedRoute>
-              } 
-            />
+            {/* ❌ Esta ruta duplicada fue eliminada ya que ahora está arriba con el componente real */}
             
             <Route 
               path="/sesiones" 

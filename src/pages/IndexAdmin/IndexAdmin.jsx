@@ -175,7 +175,7 @@ const PsychologistDashboard = () => {
       description: 'Generar nuevo reporte de evaluación',
       icon: '📊',
       color: '#4ECDC4',
-      path: '/reportes/nuevo',
+      path: '/reportes',
       badge: '4 pendientes'
     },
     {
